@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detail Basic T-Shirt - MUTI Fashion</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">MUTI Fashion</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#produk">Produk</a>
+            <a href="index.html#tentang">Tentang Kami</a>
+            <a href="index.html#kontak">Kontak</a>
+        </nav>
+    </header>
+
+    <section class="detail-produk">
+
+        <div class="detail-gambar">
+            <img src="images/tshirt.jpg" alt="Basic T-Shirt">
+        </div>
+
+        <div class="detail-info">
+            <h1>Basic T-Shirt</h1>
+
+            <h2>Rp75.000</h2>
+
+            <p>
+                Basic T-Shirt merupakan pilihan pakaian
+                casual yang nyaman digunakan untuk
+                aktivitas sehari-hari.
+            </p>
+
+            <p>
+                Bahan nyaman, desain simpel, dan mudah
+                dipadukan dengan berbagai gaya fashion.
+            </p>
+
+            <h3>Pilihan Ukuran</h3>
+
+           <div class="ukuran">
+				<button onclick="pilihUkuran('S')">S</button>
+				<button onclick="pilihUkuran('M')">M</button>
+				<button onclick="pilihUkuran('L')">L</button>
+				<button onclick="pilihUkuran('XL')">XL</button>
+		   </div>
+
+<p id="ukuran-terpilih">Ukuran belum dipilih</p>
+
+<script>
+let ukuranDipilih = "";
+
+function pilihUkuran(ukuran) {
+    ukuranDipilih = ukuran;
+
+    document.getElementById("ukuran-terpilih").innerText =
+        "Ukuran yang dipilih: " + ukuran;
+
+    let pesan = "Halo, saya ingin membeli Basic T-Shirt. "
+              + "Harga: Rp75.000. "
+              + "Ukuran: " + ukuran;
+
+    let linkWhatsApp = "https://wa.me/6282381671802?text="
+                     + encodeURIComponent(pesan);
+
+    document.getElementById("pesan-wa").href = linkWhatsApp;
+}
+</script>
+
+            <a id="pesan-wa"
+				href="https://wa.me/6282381671802"
+				class="button">
+				Pesan Sekarang
+			</a>
+
+            <br><br>
+
+            <a href="index.html" class="kembali">
+                Kembali ke halaman utama
+            </a>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2026 MUTI Fashion</p>
+    </footer>
+
+</body>
+</html>

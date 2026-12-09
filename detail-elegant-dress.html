@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant Dress - MUTI Fashion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>MUTI Fashion</h1>
+        <p>Classic Sweet Elegance</p>
+    </header>
+
+    <section class="detail-produk">
+        <div class="detail-gambar">
+            <img src="images/new-dress.jpeg" alt="Elegant Dress">
+        </div>
+
+        <div class="detail-info">
+            <h2>Elegant Dress</h2>
+            <h3>Rp550.000</h3>
+
+            <p>
+                Dress anggun dengan sentuhan elegan untuk berbagai kesempatan.
+				Cocok digunakan untuk acara formal.
+            </p>
+
+            <p><strong>Pilih Ukuran:</strong></p>
+
+			<div class="pilihan-ukuran">
+				<label><input type="radio" name="ukuran" value="S"> S</label>
+				<label><input type="radio" name="ukuran" value="M"> M</label>
+				<label><input type="radio" name="ukuran" value="L"> L</label>
+				<label><input type="radio" name="ukuran" value="XL"> XL</label>
+			</div>
+
+            <a href="https://wa.me/628xxxxxxxxxx?text=Halo%2C%20saya%20ingin%20memesan%20Elegant%20Cardigan"
+               class="button" onclick="pesanDenganUkuran(event)">
+               Pesan Sekarang
+            </a>
+
+            <br><br>
+            <a href="index.html">← Kembali ke Beranda</a>
+        </div>
+    </section>
+
+<script>
+function pesanDenganUkuran(event) {
+    event.preventDefault();
+
+    const ukuran = document.querySelector('input[name="ukuran"]:checked');
+
+    if (!ukuran) {
+        alert("Silakan pilih ukuran terlebih dahulu!");
+        return;
+    }
+
+    const tombol = event.currentTarget;
+    const nomorWA = tombol.getAttribute("href").split("?")[0];
+    const namaProduk = document.querySelector(".detail-info h2").textContent;
+
+    const pesan = "Halo, saya ingin memesan " + namaProduk +
+                  " dengan ukuran " + ukuran.value + ".";
+
+    window.open(nomorWA + "?text=" + encodeURIComponent(pesan), "_blank");
+}
+</script>
+
+</body>
+</html>

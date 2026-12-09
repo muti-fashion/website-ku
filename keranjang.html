@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja - MUTI Fashion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>MUTI Fashion</h1>
+        <p>Classic Sweet Elegance</p>
+    </header>
+
+    <section class="keranjang">
+        <h2>Keranjang Belanja</h2>
+        <p>Produk pilihanmu akan tampil di sini.</p>
+
+        <div id="isi-keranjang">
+            <p>Keranjang masih kosong.</p>
+        </div>
+
+        <a href="index.html" class="button">Kembali Belanja</a>
+    </section>
+
+<script>
+let keranjang = JSON.parse(localStorage.getItem("keranjangMuti")) || [];
+
+let isiKeranjang = document.getElementById("isi-keranjang");
+
+if (keranjang.length === 0) {
+    isiKeranjang.innerHTML = "<p>Keranjang masih kosong.</p>";
+} else {
+    let total = 0;
+    let tampilan = "";
+
+    keranjang.forEach(function(produk) {
+        let subtotal = produk.harga * produk.jumlah;
+        total += subtotal;
+
+        tampilan += `
+            <div>
+                <h3>${produk.nama}</h3>
+                <p>Harga: Rp${produk.harga.toLocaleString("id-ID")}</p>
+                <p>Jumlah:
+					<button onclick="ubahJumlah('${produk.nama}', -1)">−</button>
+					${produk.jumlah}
+					<button onclick="ubahJumlah('${produk.nama}', 1)">+</button>
+				</p>
+                <p>Subtotal: Rp${subtotal.toLocaleString("id-ID")}</p>
+				<button onclick="hapusProduk('${produk.nama}')">Hapus</button>
+				<hr>
+            </div>
+        `;
+    });
+
+    tampilan += `
+		<h3>Total Belanja: Rp${total.toLocaleString("id-ID")}</h3>
+		<button class="button" onclick="checkoutWhatsApp()">
+			Checkout via WhatsApp
+		</button>
+`;
+
+	isiKeranjang.innerHTML = tampilan;
+}
+function hapusProduk(nama) {
+    keranjang = keranjang.filter(function(produk) {
+        return produk.nama !== nama;
+    });
+
+    localStorage.setItem("keranjangMuti", JSON.stringify(keranjang));
+
+    location.reload();
+}
+
+function ubahJumlah(nama, perubahan) {
+    let produk = keranjang.find(function(item) {
+        return item.nama === nama;
+    });
+
+    if (produk) {
+        produk.jumlah += perubahan;
+
+        if (produk.jumlah <= 0) {
+            keranjang = keranjang.filter(function(item) {
+                return item.nama !== nama;
+            });
+        }
+    }
+
+    localStorage.setItem("keranjangMuti", JSON.stringify(keranjang));
+
+    location.reload();
+}
+
+function checkoutWhatsApp() {
+    if (keranjang.length === 0) {
+        alert("Keranjang masih kosong!");
+        return;
+    }
+
+    let pesan = "Halo, saya ingin memesan:\n\n";
+    let total = 0;
+
+    keranjang.forEach(function(produk) {
+        let subtotal = produk.harga * produk.jumlah;
+        total += subtotal;
+
+        pesan += produk.nama + "\n";
+        pesan += "Jumlah: " + produk.jumlah + "\n";
+        pesan += "Subtotal: Rp" + subtotal.toLocaleString("id-ID") + "\n\n";
+    });
+
+    pesan += "Total Belanja: Rp" + total.toLocaleString("id-ID");
+
+    let nomorWA = "6282381671802";
+    window.open(
+        "https://wa.me/" + nomorWA + "?text=" + encodeURIComponent(pesan),
+        "_blank"
+    );
+}
+
+</script>
+
+</body>
+</html>

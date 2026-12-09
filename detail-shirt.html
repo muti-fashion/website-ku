@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casual Shirt - MUTI Fashion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="detail-produk">
+
+        <div class="detail-gambar">
+            <img src="images/shirt.jpg" alt="Casual T-Shirt">
+        </div>
+
+        <div class="detail-info">
+            <h1>Casual T-Shirt</h1>
+            <h3>Rp120.000</h3>
+
+            <p>
+                Casual Shirt merupakan pilihan kaos
+                yang nyaman dan cocok digunakan untuk
+                aktivitas sehari-hari.
+            </p>
+
+            <p>
+                Desain simpel dan elegan, mudah dipadukan
+                dengan berbagai gaya fashion.
+            </p>
+
+            <h3>Pilihan Ukuran</h3>
+
+			<div class="ukuran">
+				<button type="button" onclick="pilihUkuran('S')">S</button>
+				<button type="button" onclick="pilihUkuran('M')">M</button>
+				<button type="button" onclick="pilihUkuran('L')">L</button>
+				<button type="button" onclick="pilihUkuran('XL')">XL</button>
+			</div>
+
+			<p id="ukuran-terpilih">Ukuran belum dipilih</p>
+
+           <a href="#" class="button" id="pesan-wa">
+				Pesan Sekarang
+		   </a>
+
+            <p>
+                <a href="index.html">Kembali ke halaman utama</a>
+            </p>
+        </div>
+
+    </section>
+	
+	<script>
+let ukuranDipilih = "";
+
+function pilihUkuran(ukuran) {
+    ukuranDipilih = ukuran;
+
+    document.getElementById("ukuran-terpilih").innerText =
+        "Ukuran yang dipilih: " + ukuran;
+}
+
+document.getElementById("pesan-wa").addEventListener("click", function() {
+    if (ukuranDipilih === "") {
+        alert("Silakan pilih ukuran terlebih dahulu!");
+        return;
+    }
+
+    let pesan = "Halo, saya ingin membeli Casual T-Shirt. "
+              + "Harga: Rp120.000. "
+              + "Ukuran: " + ukuranDipilih;
+
+    let nomor = "6282381671802";
+
+    let linkWhatsApp = "https://wa.me/" + nomor
+                     + "?text=" + encodeURIComponent(pesan);
+
+    window.open(linkWhatsApp, "_blank");
+});
+</script>
+
+</body>
+</html>

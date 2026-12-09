@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MUTI Fashion</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">MUTI Fashion</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#produk">Produk</a>
+			<a href="#new-arrivals">New Arrivals</a>
+            <a href="#tentang">Tentang Kami</a>
+            <a href="#kontak">Kontak</a>
+			<a href="keranjang.html">
+				Keranjang (<span id="jumlah-keranjang">0</span>)
+			</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <!-- Hero Banner -->
+	<section id="home" class="hero">
+		<div class="hero-content">
+			<span class="hero-label">WELCOME TO MUTI FASHION</span>
+			<h1>Tampil Stylish,<br> Percaya Diri Setiap Hari</h1>
+			<p>Temukan koleksi pakaian pilihan dengan desain menarik dan nyaman untuk menemani aktivitasmu.</p>
+
+			<a href="#produk" class="button">
+				Belanja Sekarang
+        </a>
+    </div>
+
+    <div class="hero-image">
+        <img src="images/dress.jpg" alt="Koleksi MUTI Fashion">
+    </div>
+</section>
+
+    <!-- Produk -->
+    <section id="produk" class="produk">
+        <h2>Produk Pilihan</h2>
+		<!-- Pencarian Produk -->
+		<div class="pencarian-produk">
+			<input
+				type="text"
+				id="cariProduk"
+				placeholder="Cari produk favoritmu..."
+				onkeyup="cariNamaProduk()"
+			>
+		</div>
+
+		<div class="kategori-produk">
+			<a href="#produk" onclick="filterProduk('semua')">Semua Produk</a>
+			<a href="#produk" onclick="filterProduk('tshirt')">Basic T-Shirt</a>
+			<a href="#produk" onclick="filterProduk('casual')">Casual T-Shirt</a>
+			<a href="#produk" onclick="filterProduk('dress')">Dress</a>
+		</div>
+		
+        <div class="produk-container">
+
+            <!-- Produk 1 -->
+            <div class="produk-card" id="tshirt">
+				<span class="label-produk">BEST SELLER</span>
+			
+                <a href="detail.html">
+					<img src="images/tshirt.jpg" alt="Basic T-Shirt">
+				</a>
+                <h3><a href="detail.html">Basic T-Shirt</a></h3>
+
+                <p>Rp75.000</p>
+				<button class="button" onclick="tambahKeranjang('Basic T-Shirt', 75000)">
+					+ Tambah ke Keranjang
+				</button>
+
+              <a href="https://wa.me/628xxxxxxxxxx?text=Halo%20saya%20ingin%20membeli%20Basic%20T-Shirt" class="button">
+					Beli
+				</a>  
+            </div>
+
+            <!-- Produk 2 -->
+            <div class="produk-card" id="casual">
+				<span class="label-produk">POPULAR</span>
+				
+                <a href="detail-shirt.html">
+					<img src="images/shirt.jpg" alt="Casual T-Shirt">
+				</a>
+
+                <h3><a href="detail-shirt.html">Casual T-Shirt</a></h3>
+
+                <p>Rp120.000</p>
+				<button class="button" onclick="tambahKeranjang('Casual T-Shirt', 120000)">
+					+ Tambah ke Keranjang
+				</button>
+
+               <a href="https://wa.me/628xxxxxxxxxx?text=Halo%20saya%20ingin%20membeli%20Casual%20T-Shirt" class="button">
+					Beli
+				</a>
+            </div>
+
+            <!-- Produk 3 -->
+            <div class="produk-card" id="dress">
+				<span class="label-produk">NEW ARRIVAL</span>
+				
+                <a href="detail-dress.html">
+					<img src="images/dress.jpg" alt="Elegant Dress">
+				</a>
+
+                <h3><a href="detail-dress.html">Elegant Dress</a></h3>
+
+                <p>Rp150.000</p>
+				<button class="button" onclick="tambahKeranjang('Elegant Dress', 150000)">
+					+ Tambah ke Keranjang
+				</button>
+
+                <a href="https://wa.me/628xxxxxxxxxx?text=Halo%20saya%20ingin%20membeli%20Dress%20T-Shirt" class="button">
+					Beli
+				</a>
+            </div>
+
+        </div>
+    </section>
+	
+	<!-- New Arrivals -->
+	<section id="new-arrivals" class="new-arrivals">
+
+		<div class="arrival-heading">
+			<span>JUST ARRIVED</span>
+			<h2>New Arrivals</h2>
+			<p>Temukan koleksi pilihan terbaru dari MUTI Fashion.</p>
+    </div>
+
+    <div class="arrival-container">
+
+        <!-- Produk 1 -->
+        <div class="arrival-card">
+            <span class="arrival-label">NEW</span>
+            <a href="detail-cardigan.html">
+                <img src="images/new-cardigan.jpeg" alt="Elegan Cardigan">
+            </a>
+            <h3>Elegan Cardigan</h3>
+			<p>Cardigan stylish dengan tampilan feminim dan elegan</p>
+            <p>Rp185.000</p>
+			
+			<button class="button" onclick="tambahKeranjang('Elegant Cardigan', 185000)">
+				+ Tambah ke Keranjang
+			</button>
+
+			<a href="detail-cardigan.html" class="button">Lihat Produk</a>
+        </div>
+
+        <!-- Produk 2 -->
+        <div class="arrival-card">
+            <span class="arrival-label">TRENDING</span>
+            <a href="detail-blouse.html">
+                <img src="images/new-blouse.jpeg" alt="Elegan Blouse">
+            </a>
+            <h3>Elegan Blouse</h3>
+			<p>Blouse feminim dengan desain manis dan nyaman digunakan</P>
+            <p>Rp175.000</p>
+			
+			<button class="button" onclick="tambahKeranjang('Elegant Blouse', 175000)">
+				+ Tambah ke Keranjang
+			</button>
+
+			<a href="detail-blouse.html" class="button">Lihat Produk</a>
+        </div>
+
+        <!-- Produk 3 -->
+        <div class="arrival-card">
+            <span class="arrival-label">FAVORITE</span>
+            <a href="detail-elegant-dress.html">
+                <img src="images/new-dress.jpeg" alt="Elegant Dress">
+            </a>
+            <h3>Elegant Dress</h3>
+			<p>Dress anggun dengan sentuhan elegan untuk berbagai kesempatan</p>
+            <p>Rp550.000</p>
+
+			<button class="button" onclick="tambahKeranjang('Elegant Dress', 550000)">
+				+ Tambah ke Keranjang
+			</button>
+
+			<a href="detail-elegant-dress.html" class="button">Lihat Produk</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- Banner Promo -->
+<section class="promo-banner">
+    <div class="promo-content">
+        <span>SPECIAL OFFER</span>
+        <h2>Find Your Style, Feel Beautiful</h2>
+        <p>
+            Tampil lebih percaya diri dengan koleksi pilihan
+            dari MUTI Fashion.
+        </p>
+        <a href="#produk" class="button">Jelajahi Koleksi</a>
+    </div>
+</section>
+
+<!-- Banner Promo -->
+<section class="promo-banner">
+    <div>
+        <span>PENAWARAN SPESIAL</span>
+        <h2>Belanja Lebih Hemat!</h2>
+        <p>Temukan gaya favoritmu dengan harga menarik di MUTI Fashion.</p>
+        <a href="#produk" class="button">Lihat Koleksi</a>
+    </div>
+</section>
+
+<!-- Testimoni Pelanggan -->
+<section class="testimoni">
+    <div class="testimoni-heading">
+        <span>WHAT THEY SAY</span>
+        <h2>Customer Reviews</h2>
+        <p>Pengalaman berbelanja di MUTI Fashion.</p>
+    </div>
+
+    <div class="testimoni-container">
+
+        <div class="testimoni-card">
+            <div class="bintang">★★★★★</div>
+            <p>"Model bajunya cantik dan nyaman dipakai untuk aktivitas sehari-hari."</p>
+            <h3>Customer 01</h3>
+        </div>
+
+        <div class="testimoni-card">
+            <div class="bintang">★★★★★</div>
+            <p>"Pilihan produknya menarik dan tampilannya elegan."</p>
+            <h3>Customer 02</h3>
+        </div>
+
+        <div class="testimoni-card">
+            <div class="bintang">★★★★★</div>
+            <p>"Suka dengan koleksi MUTI Fashion yang simpel tetapi tetap stylish."</p>
+            <h3>Customer 03</h3>
+        </div>
+
+    </div>
+</section>
+
+    <!-- Tentang Kami -->
+    <section id="tentang" class="tentang">
+        <h2>Tentang MUTI Fashion</h2>
+
+        <p>
+            MUTI Fashion adalah toko pakaian online
+			yang menyediakan berbagai pilihan pakaian
+			stylish, nyaman, dan cocok untuk berbagai aktivitas.
+
+			Kami menghadirkan pilihan fashion yang simpel,
+			modern, dan mudah dipadukan untuk menunjang
+			penampilan sehari-hari.
+        </p>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="kontak">
+        <h2>Kontak Kami</h2>
+
+        <p>Hubungi kami untuk informasi dan pemesanan produk.</p>
+
+        <p>Email: mutiwejo022@gmail.com</p>
+
+        <p>Instagram: @muti_wejo</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MUTI Fashion. All Rights Reserved.</p>
+    </footer>
+	
+<script>
+function filterProduk(kategori) {
+    const produk = document.querySelectorAll(".product-card");
+
+    produk.forEach(function(item) {
+        if (kategori === "semua" || item.id === kategori) {
+            item.style.display = "";
+        } else {
+            item.style.display = "none";
+        }
+    });
+}
+</script>
+
+<script>
+function cariNamaProduk() {
+    let input = document.getElementById("cariProduk");
+    let filter = input.value.toLowerCase();
+
+    let produk = document.querySelectorAll(".produk-card");
+
+    produk.forEach(function(item) {
+        let nama = item.querySelector("h3").textContent.toLowerCase();
+
+        if (nama.includes(filter)) {
+            item.style.display = "";
+        } else {
+            item.style.display = "none";
+        }
+    });
+}
+</script>
+
+<!-- Tombol Kembali ke Atas -->
+<a href="#home" class="back-to-top">↑</a>
+
+<script>
+function tambahKeranjang(nama, harga) {
+    let keranjang = JSON.parse(localStorage.getItem("keranjangMuti")) || [];
+
+    let produk = keranjang.find(item => item.nama === nama);
+
+    if (produk) {
+        produk.jumlah++;
+    } else {
+        keranjang.push({
+            nama: nama,
+            harga: harga,
+            jumlah: 1
+        });
+    }
+
+    localStorage.setItem("keranjangMuti", JSON.stringify(keranjang));
+	updateJumlahKeranjang();
+
+    alert(nama + " berhasil ditambahkan ke keranjang!");
+}
+
+function updateJumlahKeranjang() {
+    let keranjang = JSON.parse(localStorage.getItem("keranjangMuti")) || [];
+
+    let jumlah = keranjang.reduce(function(total, produk) {
+        return total + produk.jumlah;
+    }, 0);
+
+    let tampilanJumlah = document.getElementById("jumlah-keranjang");
+
+    if (tampilanJumlah) {
+        tampilanJumlah.textContent = jumlah;
+    }
+}
+
+updateJumlahKeranjang();
+
+</script>
+
+</body>
+</html>
